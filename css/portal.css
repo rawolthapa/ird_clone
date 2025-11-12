@@ -1,16 +1,309 @@
-.portal {
-  background-color: #f0f0f0;
-  /* Add more styles here */
+/* Fix for BS/AD checkboxes to display properly - override ExtJS custom checkbox images */
+#ext-gen1173,
+#ext-gen1177 {
+  -webkit-appearance: checkbox !important;
+  -moz-appearance: checkbox !important;
+  appearance: checkbox !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  position: relative !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background-image: none !important;
+  background: none !important;
+  border: 1px solid #999 !important;
+  float: none !important;
 }
 
-.header {
+/* Fix checkbox labels to display properly */
+#chkRTTDSBS-boxLabelEl,
+#chkRTTDSAD-boxLabelEl {
+  display: inline !important;
+  margin-left: 3px !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+}
+
+/* Fix checkbox wrapper to accommodate label */
+#chkRTTDSBS-bodyEl,
+#chkRTTDSAD-bodyEl {
+  width: auto !important;
+  overflow: visible !important;
+}
+
+#chkRTTDSBS,
+#chkRTTDSAD {
+  width: auto !important;
+  overflow: visible !important;
+}
+
+/* Prevent checkbox state from affecting other elements */
+.x-form-cb-checked {
+  background: none !important;
+}
+
+/* Ensure tab headers and panel headers don't change color */
+.x-tab-inner,
+.x-panel-header,
+.x-toolbar {
+  background-color: inherit !important;
+}
+
+/* Fix Tab 2 and Tab 3 background color */
+#etds-withholder-login,
+#etds-withholdee-login {
+  background-color: #dfe8f6 !important;
+}
+
+#pnlTDSWithholderLogin-body,
+#pnlTDSWithholdeeLogin-body {
+  background-color: #dfe8f6 !important;
+}
+
+/* Override ExtJS panel body white background */
+.etds-tab-panel .x-panel-body {
+  background-color: #dfe8f6 !important;
+}
+
+#etds-withholder-login .x-panel-body,
+#etds-withholdee-login .x-panel-body {
+  background-color: #dfe8f6 !important;
+}
+
+/* Enable absolute positioning for date containers */
+#ext-gen1246,
+#ext-gen1253 {
+  position: relative !important;
+}
+
+#chkRTTDSBS,
+#chkRTTDSAD,
+#txtRTTDSBSfrom,
+#txtRTTDSBSto,
+#txtRTTDSADfrom,
+#txtRTTDSADto,
+#label-1057,
+#label-1058,
+#label-1060,
+#label-1061 {
+  position: absolute !important;
+}
+
+.tree {
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 555px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+}
+.tree-title {
+  font-weight: bold;
+  color: #333;
+  background: #e8e8e8;
+  padding: 10px 15px;
+  border-bottom: 1px solid #ccc;
+  font-size: 14px;
+}
+.tree ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.tree li {
+  margin: 5px 0;
+  position: relative;
+  white-space: nowrap;
+}
+.tree .folder, .tree .file {
+  cursor: pointer;
+  padding: 5px;
+  display: inline-block;
+  color: #333;
+  vertical-align: middle;
+}
+.tree .folder:hover, .tree .file:hover {
+  background-color: #e0e0e0;
+  border-radius: 3px;
+}
+.tree .toggle {
+  color: #FFD700;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 5px;
+  display: inline-block;
+  width: auto;
+  text-align: center;
+  vertical-align: middle;
+}
+.tree ul ul {
+  padding-left: 20px;
+  margin-top: 5px;
+}
+/* Hide scrollbar but keep scrolling functionality */
+.tree::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+.tree {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+/* Hide the old Ext JS tree table only */
+#trMenus table.x-grid-table {
+  display: none !important;
+}
+
+/* Button Icons */
+.icon-reload::before {
+  content: "🔄";
+  color: #4CAF50;
+  font-size: 14px;
+}
+.icon-ok::before {
+  content: "✓";
+  color: #4CAF50;
+  font-size: 16px;
+  font-weight: bold;
+}
+.icon-cancel::before {
+  content: "✗";
+  color: #f44336;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Login Page Styles */
+#loginPage {
+  display: none;
   padding: 20px;
+  background-color: #e8f1f8;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
 }
-
-.footer {
-  margin-top: 50px;
+.breadcrumb {
+  font-size: 13px;
+  margin-bottom: 15px;
+  color: #333;
 }
-
-/* Additional CSS rules */
-
-/* End of CSS */
+.login-container {
+  background-color: #d6e8f5;
+  border: 1px solid #7caed1;
+  padding: 0;
+  margin: 20px auto;
+  width: 750px;
+}
+.login-header {
+  background: linear-gradient(to bottom, #b8d5e8 0%, #91bdd9 100%);
+  border-bottom: 1px solid #7caed1;
+  padding: 8px 12px;
+  font-weight: bold;
+  color: #003d7a;
+  font-size: 14px;
+}
+.login-content {
+  background-color: #fff;
+  padding: 30px;
+  display: flex;
+  gap: 40px;
+}
+.login-form {
+  flex: 1;
+}
+.login-note {
+  flex: 0 0 250px;
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  padding: 15px;
+}
+.login-note h3 {
+  background: linear-gradient(to bottom, #b8d5e8 0%, #91bdd9 100%);
+  border: 1px solid #7caed1;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #003d7a;
+  margin: -15px -15px 15px -15px;
+}
+.login-note p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0;
+  color: #333;
+}
+.login-note .red-text {
+  color: #d32f2f;
+  font-weight: bold;
+}
+.form-row {
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+}
+.form-row label {
+  width: 150px;
+  font-size: 13px;
+  text-align: right;
+  padding-right: 15px;
+  color: #333;
+}
+.form-row input[type="text"],
+.form-row input[type="password"] {
+  width: 220px;
+  padding: 5px 8px;
+  border: 1px solid #b5b8b8;
+  font-size: 13px;
+}
+.captcha-img {
+  display: inline-block;
+  background-color: #f0f0f0;
+  border: 1px solid #999;
+  padding: 5px;
+  margin-left: 10px;
+  font-family: cursive;
+  font-size: 20px;
+  letter-spacing: 3px;
+  font-style: italic;
+  vertical-align: middle;
+}
+.form-buttons {
+  margin-top: 25px;
+  text-align: center;
+  margin-left: 150px;
+}
+.form-buttons button {
+  padding: 6px 30px;
+  font-size: 13px;
+  margin: 0 8px;
+  cursor: pointer;
+  border: 1px solid #999;
+  background: linear-gradient(to bottom, #f5f5f5 0%, #e0e0e0 100%);
+}
+.form-buttons button:hover {
+  background: linear-gradient(to bottom, #e8e8e8 0%, #d0d0d0 100%);
+}
+.login-btn {
+  background: linear-gradient(to bottom, #8cc63f 0%, #7ab82f 100%) !important;
+  border-color: #6a9e2a !important;
+  color: white !important;
+  font-weight: bold;
+}
+.cancel-btn {
+  background: linear-gradient(to bottom, #ff6b6b 0%, #ee5555 100%) !important;
+  border-color: #cc4444 !important;
+  color: white !important;
+  font-weight: bold;
+}
